@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form Konsultasi Bisnis | @ejjaarf</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7fc; --card:#ffffff; --line:#d9e0f0; --text:#0f172a; --muted:#5b6785;
+  --blue:#2F6FED; --ice:#2F6FED; --err:#d92d45; --ok:#16a34a; --field:#ffffff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:32px 16px 72px}
+.tag{font:500 12px 'JetBrains Mono',monospace;color:var(--ice);letter-spacing:.08em;text-transform:uppercase}
+h1{font:700 28px/1.2 'Sora',sans-serif;margin:8px 0 8px}
+.lead{color:var(--muted);margin:0 0 28px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px 18px 6px;margin:0 0 18px}
+legend{font:600 15px 'Sora',sans-serif;color:var(--ice);padding:0 8px}
+.field{margin:0 0 18px}
+label,.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.req{color:var(--err)}
+.hint{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:2px}
+input[type=text],input[type=tel],input[type=email],input[type=url],select,textarea{
+  width:100%;background:var(--field);border:1px solid var(--line);border-radius:10px;color:var(--text);
+  padding:12px 14px;font:inherit;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,237,.2)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;font-weight:400;margin:0}
+.opt input{margin-top:4px;accent-color:var(--blue);flex:none}
+.opt:has(input:checked){border-color:var(--blue);background:rgba(47,111,237,.07)}
+.opt b{font-weight:600}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.err{color:var(--err);font-size:13px;margin-top:6px;display:none}
+.field.bad .err{display:block}
+.field.bad input[type=text],.field.bad input[type=tel],.field.bad input[type=email],.field.bad input[type=url],.field.bad select,.field.bad textarea{border-color:var(--err)}
+.hidden{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button.submit{width:100%;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:15px 18px;font:600 16px 'Sora',sans-serif;cursor:pointer;transition:filter .15s}
+button.submit:hover{filter:brightness(1.1)}
+button.submit:disabled{opacity:.6;cursor:wait}
+.note{color:var(--muted);font-size:13px;text-align:center;margin-top:12px}
+.banner{display:none;border:1px solid var(--err);background:rgba(217,45,69,.07);color:var(--text);border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:14px}
+.banner a{color:var(--ice)}
+.done{display:none;text-align:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:40px 22px}
+.done .check{width:56px;height:56px;border-radius:50%;background:rgba(22,163,74,.12);color:var(--ok);display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
+.done h2{font:700 22px 'Sora',sans-serif;margin:0 0 8px}
+.done p{color:var(--muted);margin:0 0 20px}
+.wa{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font:600 15px 'Sora',sans-serif;padding:13px 22px;border-radius:12px}
+@media (max-width:480px){h1{font-size:24px}fieldset{padding:16px 14px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="formView">
+    <div class="tag">@ejjaarf · PT. Suragja Digital Studio</div>
+    <h1>Form Konsultasi Bisnis</h1>
+    <p class="lead">Isi maksimal H-1 sebelum sesi, supaya waktu kita dipakai buat cari solusi, bukan tanya-tanya dasar. Estimasi 5 menit.</p>
+
+    <div class="banner" id="banner"></div>
+
+    <form id="f" novalidate autocomplete="on">
+      <!-- honeypot anti-spam -->
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <fieldset>
+        <legend>1. Data diri</legend>
+        <div class="field" data-f="nama">
+          <label for="nama">Nama lengkap <span class="req">*</span></label>
+          <input type="text" id="nama" name="nama" autocomplete="name" required>
+          <div class="err">Nama wajib diisi.</div>
+        </div>
+        <div class="field" data-f="whatsapp">
+          <label for="whatsapp">Nomor WhatsApp aktif <span class="req">*</span><span class="hint">Contoh: 081234567890</span></label>
+          <input type="tel" id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" required>
+          <div class="err">Masukkan nomor WhatsApp yang valid (9-15 digit).</div>
+        </div>
+        <div class="field" data-f="bisnis">
+          <label for="bisnis">Nama bisnis <span class="req">*</span></label>
+          <input type="text" id="bisnis" name="bisnis" autocomplete="organization" required>
+          <div class="err">Nama bisnis wajib diisi.</div>
+        </div>
+        <div class="field" data-f="link_bisnis">
+          <label for="link_bisnis">Link Instagram, website, toko, atau landing page <span class="req">*</span><span class="hint">Boleh lebih dari satu, pisahkan dengan koma.</span></label>
+          <input type="text" id="link_bisnis" name="link_bisnis" required>
+          <div class="err">Isi minimal satu link.</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Paket dan bisnis</legend>
+        <div class="field" data-f="paket">
+          <span class="lbl">Paket yang dipilih <span class="req">*</span></span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="paket" value="Sesi Standar (Rp250.000)" required>
+              <span><b>Sesi Standar, Rp250.000</b><small>60-90 menit. Problem-solving funnel + action plan 7 hari.</small></span></label>
+            <label class="opt"><input type="radio" name="paket" value="Sesi Intensif (Rp500.000)">
+              <span><b>Sesi Intensif, Rp500.000</b><small>1-3 hari via Gmeet dan WA. Audit akun iklan, tracking, konten iklan, LP + action plan 14 hari.</small></span></label>
+          </div>
+          <div class="err">Pilih salah satu paket.</div>
+        </div>
+        <div class="field" data-f="jualan">
+          <label for="jualan">Jualan apa dan harganya berapa? <span class="req">*</span></label>
+          <textarea id="jualan" name="jualan" required></textarea>
+          <div class="err">Wajib diisi.</div>
+        </div>
+        <div class="field" data-f="lama">
+          <label for="lama">Sudah berjalan berapa lama? <span class="req">*</span></label>
+          <select id="lama" name="lama" required>
+            <option value="">Pilih...</option>
+            <option>Belum jualan</option>
+            <option>Kurang dari 3 bulan</option>
+            <option>3-12 bulan</option>
+            <option>Lebih dari 1 tahun</option>
+          </select>
+          <div class="err">Pilih salah satu.</div>
+        </div>
+        <div class="field" data-f="omzet">
+          <label for="omzet">Rata-rata omzet per bulan <span class="req">*</span></label>
+          <select id="omzet" name="omzet" required>
+            <option value="">Pilih...</option>
+            <option>Belum ada</option>
+            <option>Di bawah Rp5 juta</option>
+            <option>Rp5-20 juta</option>
+            <option>Rp20-50 juta</option>
+            <option>Di atas Rp50 juta</option>
+          </select>
+          <div class="err">Pilih salah satu.</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Masalah</legend>
+        <div class="field" data-f="masalah">
+          <label for="masalah">Satu masalah utama yang mau dibahas <span class="req">*</span><span class="hint">Tulis satu masalah paling mendesak, misal "iklan jalan tapi nggak ada yang closing".</span></label>
+          <textarea id="masalah" name="masalah" required></textarea>
+          <div class="err">Wajib diisi.</div>
+        </div>
+        <div class="field" data-f="sudah_dicoba">
+          <label for="sudah_dicoba">Sudah coba apa saja, dan hasilnya gimana? <span class="req">*</span></label>
+          <textarea id="sudah_dicoba" name="sudah_dicoba" required></textarea>
+          <div class="err">Wajib diisi.</div>
+        </div>
+        <div class="field" data-f="harapan">
+          <label for="harapan">Setelah sesi ini, hasil apa yang diharapkan? <span class="req">*</span></label>
+          <textarea id="harapan" name="harapan" required></textarea>
+          <div class="err">Wajib diisi.</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Funnel dan iklan</legend>
+        <div class="field">
+          <span class="lbl">Pelanggan biasanya beli lewat mana?</span>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="channel" value="WhatsApp"><span>WhatsApp</span></label>
+            <label class="opt"><input type="checkbox" name="channel" value="Landing page"><span>Landing page</span></label>
+            <label class="opt"><input type="checkbox" name="channel" value="Marketplace"><span>Marketplace</span></label>
+            <label class="opt"><input type="checkbox" name="channel" value="DM Instagram"><span>DM Instagram</span></label>
+            <label class="opt"><input type="checkbox" name="channel" value="Offline"><span>Offline</span></label>
+            <label class="opt"><input type="checkbox" name="channel" value="Lainnya"><span>Lainnya</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="iklan">Sekarang pakai iklan?</label>
+          <select id="iklan" name="iklan">
+            <option value="">Pilih...</option>
+            <option>Meta Ads</option>
+            <option>TikTok Ads</option>
+            <option>Google Ads</option>
+            <option>Belum pakai iklan</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="angka_iklan">Budget harian dan angka yang diketahui<span class="hint">CTR, CPC, CPL atau ROAS, dan berapa persen chat yang closing. Perkiraan juga boleh. Kosongkan kalau belum pakai iklan.</span></label>
+          <textarea id="angka_iklan" name="angka_iklan"></textarea>
+        </div>
+        <div class="field">
+          <label for="link_aset">Link aset pendukung<span class="hint">Link Google Drive (akses "siapa saja yang memiliki link") berisi screenshot Ads Manager, chat follow-up (nama pelanggan disamarkan), atau link LP.</span></label>
+          <input type="text" id="link_aset" name="link_aset">
+        </div>
+        <div class="field hidden" id="bmField" data-f="email_bm">
+          <label for="email_bm">Email akun Meta Business Manager <span class="req">*</span><span class="hint"><b>Jangan kirim password.</b> Nanti aku kirim instruksi kasih akses analyst lewat Business Manager. Khusus Sesi Intensif.</span></label>
+          <input type="email" id="email_bm" name="email_bm" autocomplete="email">
+          <div class="err">Masukkan email yang valid.</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Persetujuan</legend>
+        <div class="field" data-f="setuju">
+          <label class="opt"><input type="checkbox" name="setuju" id="setuju" value="Ya" required>
+            <span>Saya paham sesi ini berisi analisis dan rekomendasi, bukan jaminan hasil omzet atau ROAS tertentu, dan data bisnis saya dijaga kerahasiaannya. <span class="req">*</span></span></label>
+          <div class="err">Centang persetujuan untuk melanjutkan.</div>
+        </div>
+      </fieldset>
+
+      <button class="submit" id="btn" type="submit">Kirim form</button>
+      <p class="note">Data hanya dipakai untuk persiapan sesi konsultasi.</p>
+    </form>
+  </div>
+
+  <div class="done" id="doneView" role="status">
+    <div class="check">✓</div>
+    <h2>Makasih, form sudah masuk</h2>
+    <p>Aku pelajari dulu sebelum sesi. Kalau ada yang mau ditambahkan, kabari di WhatsApp ya.</p>
+    <a class="wa" id="waLink" target="_blank" rel="noopener" href="#">Lanjut ke WhatsApp</a>
+  </div>
+
+</div>
+
+<script>
+// ====== KONFIGURASI ======
+// 1) Deploy Code.gs sebagai Web App, lalu tempel URL /exec di bawah.
+var ENDPOINT = 'PASTE_URL_WEB_APP_APPS_SCRIPT_DI_SINI';
+// 2) Nomor WhatsApp tujuan (format internasional tanpa +).
+var WA_NUMBER = '6285179691183';
+// =========================
+
+var form = document.getElementById('f');
+var btn = document.getElementById('btn');
+var banner = document.getElementById('banner');
+var bmField = document.getElementById('bmField');
+
+function isIntensif(){
+  var r = form.querySelector('input[name=paket]:checked');
+  return !!r && r.value.indexOf('Intensif') === 0;
+}
+form.addEventListener('change', function(e){
+  if (e.target.name === 'paket') {
+    bmField.classList.toggle('hidden', !isIntensif());
+    if (!isIntensif()) { document.getElementById('email_bm').value = ''; setBad(bmField, false); }
+  }
+});
+
+function setBad(field, bad){ if (field) field.classList.toggle('bad', bad); }
+function wrap(name){ return form.querySelector('[data-f="' + name + '"]'); }
+
+function validate(){
+  var ok = true, first = null;
+  function check(name, cond){
+    var w = wrap(name); if (!w) return;
+    setBad(w, !cond);
+    if (!cond){ ok = false; if (!first) first = w; }
+  }
+  var v = function(n){ return (form.elements[n].value || '').trim(); };
+  check('nama', v('nama').length > 1);
+  var digits = v('whatsapp').replace(/\D/g, '');
+  check('whatsapp', digits.length >= 9 && digits.length <= 15);
+  check('bisnis', v('bisnis').length > 1);
+  check('link_bisnis', v('link_bisnis').length > 2);
+  check('paket', !!form.querySelector('input[name=paket]:checked'));
+  check('jualan', v('jualan').length > 2);
+  check('lama', v('lama') !== '');
+  check('omzet', v('omzet') !== '');
+  check('masalah', v('masalah').length > 5);
+  check('sudah_dicoba', v('sudah_dicoba').length > 2);
+  check('harapan', v('harapan').length > 2);
+  if (isIntensif()) check('email_bm', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email_bm')));
+  check('setuju', form.elements['setuju'].checked);
+  if (first) first.scrollIntoView({behavior:'smooth', block:'center'});
+  return ok;
+}
+
+function collect(){
+  var v = function(n){ return (form.elements[n].value || '').trim(); };
+  var channels = Array.prototype.map.call(form.querySelectorAll('input[name=channel]:checked'), function(i){ return i.value; });
+  return {
+    nama: v('nama'), whatsapp: v('whatsapp'), bisnis: v('bisnis'), link_bisnis: v('link_bisnis'),
+    paket: form.querySelector('input[name=paket]:checked').value,
+    jualan: v('jualan'), lama: v('lama'), omzet: v('omzet'),
+    masalah: v('masalah'), sudah_dicoba: v('sudah_dicoba'), harapan: v('harapan'),
+    channel: channels.join(', '), iklan: v('iklan'), angka_iklan: v('angka_iklan'),
+    link_aset: v('link_aset'), email_bm: isIntensif() ? v('email_bm') : '',
+    setuju: form.elements['setuju'].checked ? 'Ya' : 'Tidak',
+    website: v('website')
+  };
+}
+
+function showError(){
+  var msg = encodeURIComponent('Halo Kak Ejja, form konsultasi saya gagal terkirim. Boleh dibantu?');
+  banner.innerHTML = 'Form belum terkirim, kemungkinan koneksi bermasalah. Coba lagi, atau <a target="_blank" rel="noopener" href="https://wa.me/' + WA_NUMBER + '?text=' + msg + '">kabari lewat WhatsApp</a>.';
+  banner.style.display = 'block';
+  banner.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  banner.style.display = 'none';
+  if (!validate()) return;
+  if (ENDPOINT.indexOf('PASTE_') === 0){ showError(); return; }
+
+  var data = collect();
+  btn.disabled = true; btn.textContent = 'Mengirim...';
+
+  // text/plain = "simple request", jadi tidak kena preflight CORS di Apps Script
+  fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(data) })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if (!res || !res.ok) throw new Error((res && res.error) || 'gagal');
+      var text = encodeURIComponent('Halo Kak Ejja, aku ' + data.nama + ' (' + data.bisnis + '). Form konsultasi sudah aku isi untuk ' + data.paket + '.');
+      document.getElementById('waLink').href = 'https://wa.me/' + WA_NUMBER + '?text=' + text;
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('doneView').style.display = 'block';
+      window.scrollTo({top:0, behavior:'smooth'});
+    })
+    .catch(function(){
+      btn.disabled = false; btn.textContent = 'Kirim form';
+      showError();
+    });
+});
+
+// hapus tanda error saat user mengetik
+form.addEventListener('input', function(e){
+  var w = e.target.closest('.field'); if (w) w.classList.remove('bad');
+});
+</script>
+</body>
+</html>
